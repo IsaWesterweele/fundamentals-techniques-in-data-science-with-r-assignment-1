@@ -34,7 +34,10 @@ ESS <- mutate(ESS, dosprt = if_else(dosprt %in% c(77, 88, 99), NA_real_, dosprt)
 # what is the respondents smoking behavior
 describe(ESS$cgtsmok)
 table(ESS$cgtsmok)
-ESS <- mutate(ESS, cgtsmok = if_else(cgtsmok %in% c(7, 8, 9), NA_real_, cgtsmok))
+ESS <- mutate(ESS,
+							cgtsmok = if_else(cgtsmok %in% c(7, 8, 9), NA_real_, cgtsmok),
+							ESS, cgtsmok = factor(cgtsmok, levels = c(6, 5, 4, 3, 2, 1), labels = c("i have never smoked", "I have only smoked a few times", "I don’t smoke now but I used to", "I smoke but not every day", "I smoke daily, 9 or fewer cigarettes", " smoke daily, 10 or more cigarettes")))
+
 
 ## continuous otcome variable Bmi
 # height in cm
